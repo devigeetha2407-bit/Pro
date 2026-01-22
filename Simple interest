@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+int main(void) {
+    double principal, rate, time;
+    double interest, amount;
+
+    // Get input from the user
+    printf("Enter principal amount: ");
+    if (scanf("%lf", &principal) != 1) {
+        printf("Invalid input for principal.\n");
+        return 1;
+    }
+
+    printf("Enter annual interest rate (in percent): ");
+    if (scanf("%lf", &rate) != 1) {
+        printf("Invalid input for rate.\n");
+        return 1;
+    }
+
+    printf("Enter time (in years): ");
+    if (scanf("%lf", &time) != 1) {
+        printf("Invalid input for time.\n");
+        return 1;
+    }
+
+    // Simple interest formula: interest = P * R * T / 100
+    interest = (principal * rate * time) / 100.0;
+    amount = principal + interest;
+
+    // Display results
+    printf("\nSimple Interest = %.2f\n", interest);
+    printf("Total Amount (Principal + Interest) = %.2f\n", amount);
+
+    return 0;
+}
